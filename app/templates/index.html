@@ -1,0 +1,233 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Expense Tracker{% endblock %}
+
+{% block content %}
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h3 class="brand">
+            <i class="bi bi-wallet2"></i> ExpenseTrack
+        </h3>
+
+        <p class="menu-heading">MENU</p>
+
+        <a href="#" class="nav-link active">
+            <i class="bi bi-grid"></i> Dashboard
+        </a>
+
+        <a href="#transactions" class="nav-link">
+            <i class="bi bi-arrow-left-right"></i> Transactions
+        </a>
+
+        <a href="#add-transaction" class="nav-link">
+            <i class="bi bi-plus-circle"></i> Add Transaction
+        </a>
+
+        <a href="#analytics" class="nav-link">
+            <i class="bi bi-bar-chart"></i> Analytics
+        </a>
+
+        <div class="sidebar-bottom">
+            <i class="bi bi-person-circle"></i>
+            <span>My Account</span>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <div class="topbar">
+            <div>
+                <h2>Dashboard</h2>
+                <p>Welcome back! Here's your financial overview.</p>
+            </div>
+
+            <div class="profile">
+                <i class="bi bi-person-circle"></i>
+                <span>Admin</span>
+            </div>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="row g-4 summary-cards">
+
+            <div class="col-md-4">
+                <div class="summary-card balance-card">
+                    <div class="card-icon">
+                        <i class="bi bi-wallet2"></i>
+                    </div>
+                    <p>Total Balance</p>
+                    <h3 id="balance">₹25,000</h3>
+                    <small>Your available balance</small>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="summary-card income-card">
+                    <div class="card-icon">
+                        <i class="bi bi-graph-up-arrow"></i>
+                    </div>
+                    <p>Total Income</p>
+                    <h3 id="income">₹35,000</h3>
+                    <small>Your total earnings</small>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="summary-card expense-card">
+                    <div class="card-icon">
+                        <i class="bi bi-graph-down-arrow"></i>
+                    </div>
+                    <p>Total Expenses</p>
+                    <h3 id="expenses">₹10,000</h3>
+                    <small>Your total spending</small>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Transaction Form -->
+        <section class="content-card mt-4" id="add-transaction">
+
+            <h4>Add New Transaction</h4>
+            <p class="section-description">Record your income or expenses</p>
+
+            <form id="transactionForm">
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label class="form-label">Title</label>
+                        <input type="text" id="title"
+                               class="form-control"
+                               placeholder="e.g. Grocery Shopping" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Amount (₹)</label>
+                        <input type="number" id="amount"
+                               class="form-control"
+                               placeholder="Enter amount"
+                               min="0.01" step="0.01" required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Type</label>
+                        <select id="type" class="form-select">
+                            <option value="expense">Expense</option>
+                            <option value="income">Income</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Category</label>
+                        <select id="category" class="form-select">
+                            <option>Food</option>
+                            <option>Travel</option>
+                            <option>Shopping</option>
+                            <option>Education</option>
+                            <option>Salary</option>
+                            <option>Entertainment</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Date</label>
+                        <input type="date" id="date"
+                               class="form-control" required>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="btn add-btn mt-4">
+                    <i class="bi bi-plus-lg"></i> Add Transaction
+                </button>
+
+            </form>
+        </section>
+
+        <!-- Transactions Table -->
+        <section class="content-card mt-4" id="transactions">
+
+            <div class="section-header">
+                <div>
+                    <h4>Recent Transactions</h4>
+                    <p class="section-description">Your latest financial activities</p>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>Date</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="transactionList">
+
+                        <tr>
+                            <td>Monthly Salary</td>
+                            <td>Salary</td>
+                            <td>2026-11-01</td>
+                            <td><span class="income-badge">Income</span></td>
+                            <td class="income-text">+₹35,000</td>
+                            <td>—</td>
+                        </tr>
+
+                        <tr>
+                            <td>Grocery Shopping</td>
+                            <td>Food</td>
+                            <td>2026-11-05</td>
+                            <td><span class="expense-badge">Expense</span></td>
+                            <td class="expense-text">-₹3,000</td>
+                            <td>—</td>
+                        </tr>
+
+                        <tr>
+                            <td>Movie Tickets</td>
+                            <td>Entertainment</td>
+                            <td>2026-11-08</td>
+                            <td><span class="expense-badge">Expense</span></td>
+                            <td class="expense-text">-₹1,000</td>
+                            <td>—</td>
+                        </tr>
+
+                        <tr>
+                            <td>Travel Expenses</td>
+                            <td>Travel</td>
+                            <td>2026-11-10</td>
+                            <td><span class="expense-badge">Expense</span></td>
+                            <td class="expense-text">-₹6,000</td>
+                            <td>—</td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- Analytics -->
+        <section class="content-card mt-4 mb-4" id="analytics">
+            <h4>Expense Analytics</h4>
+            <p class="section-description">Understand your spending habits</p>
+            <div class="chart-container">
+                <canvas id="expenseChart"></canvas>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+{% endblock %}
