@@ -1,4 +1,3 @@
-
 name: Expense Tracker CI Pipeline
 
 on:
@@ -10,6 +9,10 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+
+    env:
+      SECRET_KEY: test-secret-key
+      DATABASE_URL: sqlite:///ci.db
 
     steps:
       - name: Checkout Repository
