@@ -32,10 +32,10 @@ jobs:
       - name: Run Automated Tests
         run: python -m pytest -v
 
-    build:
-      if: github.event_name == 'push'
-      needs: test
-      runs-on: ubuntu-latest
+  build:
+    needs: test
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout Repository
